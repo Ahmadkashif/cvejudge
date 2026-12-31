@@ -1,0 +1,11 @@
+848f31090e4e90fda55faa5144629874707ec203a259e8f49e0a90a4af982c29  src/cvejudge/cvss.py
+82bcc73bef75a825d9cf3fdff8b589d1f3dc7296c84b305af873a2442655a96a  src/cvejudge/text.py
+cc03dc879c09e9641688ceb5db097d74f5ffbd98cd0ccf9a58a0527f11a350e7  src/cvejudge/judge.py
+42f06febf1d10068ff98489b7f4533d9c7edb21c1c3cd0ca61c8792730855881  scripts/split.py
+0d1ba6e4d693656aadf0f4fc27fdda7b15a33e44ee7cf0ab2ee666de45ed4a02  scripts/train.py
+2a68e273c7ab3cbcc829e82e30a4913a7b3dc5a15b65ef8e4679ed222955fd36  scripts/pack.py
+efb7f34ede2e38e58a1240de1ff6673b75fc2adbc082913e333fde56c7dd1bb6  scripts/study.py
+aa362e80f9bf285365544c3531b06a53b7d263603d7aeb212f7e9bfa751a4791  src/cvejudge/model.json.gz
+# After the test part was scored, one line of judge.py was changed: the other value shown for a part can no longer
+# be one that leaves the hole harmless (score 0). It changes no suggestion and no mark. The one figure in test.json
+# that it can change is tool_named_both_values, which is not quoted anywhere.

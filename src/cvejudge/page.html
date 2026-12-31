@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>cvejudge</title>
+<style>
+:root{--ink:#14213d;--soft:#5b6785;--line:#cfd6e6;--paper:#eef1f8;--card:#fff;--sun:#ffc93c;--plum:#8a1c5b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 "Trebuchet MS","Segoe UI",system-ui,sans-serif}
+main{max-width:1120px;margin:auto;padding:28px 20px 60px}
+h1{font-size:clamp(28px,4.4vw,46px);line-height:1.08;margin:0 0 10px;letter-spacing:-.02em;max-width:26ch}
+h2{font-size:22px;margin:44px 0 6px}
+p{max-width:68ch;margin:6px 0 12px}
+.lead{font-size:18px;color:var(--soft)}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 12px}
+button{font:inherit;font-size:14px;color:var(--ink);background:none;border:2px solid var(--ink);border-radius:99px;padding:5px 14px;cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:#fff}
+button:focus-visible,.row:focus-visible,textarea:focus-visible{outline:3px solid var(--plum);outline-offset:2px}
+.desk{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:22px;align-items:start}
+.left{position:sticky;top:12px}
+.verdict{background:var(--ink);color:#fff;border-radius:14px 14px 0 0;padding:16px 20px 14px}
+.verdict .big{display:flex;align-items:baseline;gap:12px}
+.verdict strong{font-size:64px;line-height:1;letter-spacing:-.04em}
+.verdict em{font-style:normal;font-size:24px}
+.scale{position:relative;height:12px;border-radius:9px;margin:14px 0 4px;background:#33436b}
+.scale i{position:absolute;top:0;bottom:0;border-radius:9px;background:var(--sun)}
+.scale b{position:absolute;top:-4px;width:4px;height:20px;background:#fff;border-radius:2px;transform:translateX(-2px)}
+.verdict small{color:#c5cee6;font-size:14px}
+.verdict code{display:block;font-size:12.5px;color:#c5cee6;margin-top:8px;overflow-wrap:anywhere}
+.text{background:var(--card);border-radius:0 0 14px 14px;padding:16px 20px;white-space:pre-wrap;overflow-wrap:anywhere;max-height:330px;overflow:auto}
+mark{background:none;color:inherit;border-bottom:2px solid var(--line)}
+mark.on{background:var(--sun);border-color:var(--ink);border-radius:3px;box-shadow:0 0 0 2px var(--sun)}
+textarea{width:100%;min-height:120px;font:inherit;border:2px solid var(--ink);border-radius:10px;padding:10px;margin-top:12px;background:#fff;color:var(--ink)}
+.rows{background:var(--card);border-radius:14px;overflow:hidden}
+.row{display:grid;grid-template-columns:1fr 210px;gap:4px 14px;padding:11px 18px;border-bottom:1px solid var(--line);cursor:pointer}
+.row:last-child{border:0}
+.row.on{background:#fff6d9}
+.row h3{margin:0;font-size:16px}
+.row span{color:var(--soft);font-size:14px}
+.split{display:flex;height:34px;align-self:center;font-size:14px;font-weight:bold}
+.split div{display:grid;place-items:center;background:var(--ink);color:#fff;flex:1;border-radius:6px}
+.argued .split{gap:0}
+.argued .split div{clip-path:polygon(0 0,100% 0,calc(100% - 14px) 100%,0 100%);border-radius:6px 0 0 6px;padding-right:12px}
+.argued .split div+div{clip-path:polygon(14px 0,100% 0,100% 100%,0 100%);background:var(--sun);color:var(--ink);margin-left:-8px;border-radius:0 6px 6px 0;padding:0 0 0 12px}
+.note{grid-column:1/-1;font-size:14px;color:var(--plum);font-weight:bold}
+.pub{margin-top:12px;font-size:15px;background:var(--card);border-radius:14px;padding:12px 18px}
+.pub table{border-collapse:collapse;width:100%}.pub td,.pub th{padding:3px 4px;text-align:center;font-weight:normal}.pub th:first-child{text-align:left}
+.pub td.x{background:var(--sun);font-weight:bold}
+table.r{border-collapse:collapse;width:100%;max-width:860px}.r th{font-weight:normal;text-align:left;padding:7px 10px 7px 0}.r thead th{color:var(--soft);font-size:14px;vertical-align:bottom}
+.r td{position:relative;height:34px}.r td i{position:absolute;left:0;top:7px;bottom:7px;background:var(--line);border-radius:4px}.r tbody tr:first-child i{background:var(--sun)}
+.r td b{position:relative;padding-left:8px}.r .n,.r thead .n{text-align:right;width:92px;padding-right:0}
+ol{list-style:none;padding:0;max-width:640px}ol li{display:grid;grid-template-columns:170px 1fr 44px;gap:10px;align-items:center;margin:5px 0}ol i{height:16px;background:var(--plum);border-radius:4px;opacity:.85}ol b{text-align:right}
+footer{margin-top:40px;font-size:13.5px;color:var(--soft)}footer p{max-width:90ch}
+@media(max-width:800px){.desk{grid-template-columns:minmax(0,1fr)}.left{position:static}.row{grid-template-columns:1fr 150px;padding:10px 14px}main{padding:20px 14px 40px}ol li{grid-template-columns:125px 1fr 40px}.r .n{width:62px}.pub{overflow-x:auto}}
+</style></head><body><main>
+<h1>How bad is this security hole? Even experts disagree.</h1>
+<p class="lead">cvejudge reads the description, suggests each part of the standard score (CVSS 3.1), lights up the words it leaned on, and marks the parts where two scorers are most likely to differ.</p>
+<div class="tabs" role="group" aria-label="Choose a hole">%%TABS%%<button data-i="own">Paste your own</button></div>
+<div class="desk">
+<section class="left"><div class="verdict"><div class="big"><strong id="score">&nbsp;</strong><em id="word"></em></div>
+<div class="scale"><i id="range"></i><b id="pin"></b></div><small id="say"></small><code id="vector"></code></div>
+<div class="text" id="text"></div><textarea id="own" hidden aria-label="Description of a security hole"></textarea></section>
+<section><div class="rows" id="rows"></div><div class="pub" id="pub"></div></section>
+</div>
+<h2>Is it any good?</h2>
+<p>It learned from %%LEARNED%% scored holes published up to October 2026, and was then tested once on %%RECORDS%% published later, against the score that the reporting organisation gave.</p>
+<table class="r"><thead><tr><th></th><th>Parts of the score right</th><th class="n">Severity word right</th><th class="n">Whole score right</th></tr></thead><tbody>%%BARS%%</tbody></table>
+<h2>How often do two scorers differ?</h2>
+<p>%%HOLES%% other holes were scored by two organisations. They gave the same severity word in %%SAMEWORD%% and the same whole score in %%SAMEWHOLE%%. Holes with two scores may well be the disputed ones, so this is not a rate for all holes. This is how often they differed on each part:</p>
+<ol>%%DIFFER%%</ol>
+<p>The "may be argued" mark is a hint, not a verdict. Where it was set, the two really differed %%MARKED%% of the time, and it caught %%FOUND%% of all differences. Always marking the same two parts gives %%PLAINMARKED%% and %%PLAINFOUND%%.</p>
+<p>The lit words matter to the model: taking them out changed its answer for that part in %%GONE%% of cases, against %%RANDOM%% for as many random words. They are not a legal or technical reason, and some are only an organisation's house style.</p>
+<footer><p>A small word-counting model, not a language model. It reads only the description and never tests anything. People should still decide the score.</p>
+<p>CVSS is owned by FIRST and used by permission. Specification: first.org/cvss/v3.1/specification-document. Learned from the CVE List, and the example descriptions come from it. Copyright © 1999-2026, The MITRE Corporation. CVE and the CVE logo are registered trademarks of The MITRE Corporation. MITRE grants "a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare derivative works of, publicly display, publicly perform, sublicense, and distribute Common Vulnerabilities and Exposures (CVE)", provided that its copyright designation and this licence are reproduced in any copy.</p></footer>
+</main>
+<script id="data" type="application/json">%%DATA%%</script><script id="model" type="text/plain">%%MODEL%%</script>
+<script>
+%%SCRIPT%%
+const $ = id => document.getElementById(id), { names, examples } = JSON.parse($("data").textContent);
+const grade = s => s === 0 ? "None" : s < 4 ? "Low" : s < 7 ? "Medium" : s < 9 ? "High" : "Critical";
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; };
+let model, got, text, chosen;
+
+function paint() {
+  const spots = got ? got.parts.flatMap(x => x.why.map(([a, b]) => [a, b, x.part])) : [], cuts = [...new Set([0, text.length, ...spots.flatMap(s => [s[0], s[1]])])].sort((a, b) => a - b);
+  $("text").replaceChildren(...cuts.slice(1).map((b, i) => {
+    const a = cuts[i], here = spots.filter(s => s[0] <= a && s[1] >= b), e = el(here.length ? "mark" : "span", "", text.slice(a, b));
+    if (here.some(s => s[2] === chosen)) e.className = "on";
+    return e;
+  }));
+  document.querySelectorAll(".row").forEach(r => r.classList.toggle("on", r.dataset.p === chosen));
+  const first = $("text").querySelector(".on");
+  if (first) $("text").scrollTop = Math.max(0, first.offsetTop - $("text").offsetTop - 80);
+}
+
+function show(given) {
+  got = judge(text, model);
+  $("rows").replaceChildren(); $("pub").hidden = !given.length;
+  if (!got) {
+    $("score").textContent = "?"; $("word").textContent = "Too little to go on"; $("vector").textContent = ""; $("range").style.width = 0; $("pin").hidden = true;
+    $("say").textContent = "Paste a sentence or two that says what the hole is and what an attacker can do."; chosen = null; return paint();
+  }
+  $("score").textContent = got.score.toFixed(1); $("word").textContent = grade(got.score); $("vector").textContent = got.vector; $("pin").hidden = false;
+  $("range").style.left = got.low * 10 + "%"; $("range").style.width = (got.high - got.low) * 10 + "%"; $("pin").style.left = got.score * 10 + "%";
+  $("say").textContent = got.low < got.high ? `${got.low.toFixed(1)} to ${got.high.toFixed(1)} if one argued part goes the other way` : "No part stands out as likely to be argued";
+  for (const x of got.parts) {
+    const n = names[x.part], r = el("div", "row" + (x.argued ? " argued" : "")), h = el("div"), s = el("div", "split");
+    r.dataset.p = x.part; r.tabIndex = 0; r.setAttribute("role", "button");
+    h.append(el("h3", "", n.name), el("span", "", n.ask)); s.append(el("div", "", n.values[x.pick][0]));
+    if (x.argued) s.append(el("div", "", n.values[x.other][0]));
+    r.append(h, s);
+    if (x.argued) r.append(el("div", "note", `May be argued: ${n.values[x.pick][1]}, or ${n.values[x.other][1]}? The other way scores ${x.score_if_other.toFixed(1)}.`));
+    r.onclick = r.onfocus = () => { chosen = x.part; paint(); };
+    r.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); r.onclick(); } };
+    $("rows").append(r);
+  }
+  if (given.length) {
+    const t = el("table"), keys = got.parts.map(x => x.part), line = (name, v, mark) => {
+      const tr = el("tr"); tr.append(el("th", "", name), el("td", "", score(v).toFixed(1)), ...keys.map(k => el("td", mark && v[k] !== given[0].v[k] ? "x" : "", v[k]))); return tr; };
+    const head = el("tr"); head.append(el("th", "", "Published by"), ...["Score", ...keys].map(k => el("th", "", k)));
+    t.append(head, ...given.map((g, i) => line(g.by, g.v, i > 0))); $("pub").replaceChildren(el("b", "", "What two organisations really gave"), t);
+  }
+  chosen = (got.parts.filter(x => x.argued).sort((a, b) => b.dispute - a.dispute)[0] || got.parts[0]).part; paint();
+}
+
+function open(i) {
+  document.querySelectorAll(".tabs button").forEach(b => b.setAttribute("aria-pressed", b.dataset.i === i));
+  $("own").hidden = i !== "own";
+  if (i === "own") { text = $("own").value; show([]); $("own").focus(); return; }
+  const e = examples[i]; text = e.text;
+  show(e.scores.map(s => ({ by: s.by, v: Object.fromEntries(s.vector.split("/").slice(1).map(p => p.split(":"))) })));
+}
+
+(async () => {
+  const zip = Uint8Array.from(atob($("model").textContent), c => c.charCodeAt(0));
+  model = unpack(JSON.parse(await new Response(new Blob([zip]).stream().pipeThrough(new DecompressionStream("gzip"))).text()));
+  $("model").remove();
+  document.querySelectorAll(".tabs button").forEach(b => b.onclick = () => { history.replaceState(null, "", "#" + b.dataset.i); open(b.dataset.i); });
+  $("own").value = "A stored cross-site scripting flaw in the comment form of a made-up blog tool lets a logged-in author add a script that runs when an administrator opens the page.";
+  $("own").oninput = () => { text = $("own").value; show([]); };
+  const want = location.hash.slice(1); open(want === "own" || examples[want] ? want : "0");
+})().catch(() => { $("say").textContent = "This browser is too old for the page. The command line gives the same answer."; });
+</script></body></html>
