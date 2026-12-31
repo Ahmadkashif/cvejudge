@@ -1,0 +1,220 @@
+{
+ "part": "test",
+ "records": 29694,
+ "learned_from": 193282,
+ "refused_as_too_short": 2,
+ "tool": {
+  "parts": 0.8513,
+  "whole": 0.3828,
+  "word": 0.6606,
+  "points_off": 0.996,
+  "each": {
+   "AV": 0.9272,
+   "AC": 0.8373,
+   "PR": 0.8231,
+   "UI": 0.9173,
+   "S": 0.9007,
+   "C": 0.7768,
+   "I": 0.7916,
+   "A": 0.8365
+  }
+ },
+ "nearest": {
+  "parts": 0.7547,
+  "whole": 0.229,
+  "word": 0.5471,
+  "points_off": 1.334,
+  "each": {
+   "AV": 0.8707,
+   "AC": 0.7968,
+   "PR": 0.6632,
+   "UI": 0.8314,
+   "S": 0.8401,
+   "C": 0.6694,
+   "I": 0.6644,
+   "A": 0.7018
+  }
+ },
+ "weakness_type": {
+  "parts": 0.7056,
+  "whole": 0.1197,
+  "word": 0.4797,
+  "points_off": 1.637,
+  "each": {
+   "AV": 0.7803,
+   "AC": 0.8021,
+   "PR": 0.6027,
+   "UI": 0.7087,
+   "S": 0.857,
+   "C": 0.6245,
+   "I": 0.6224,
+   "A": 0.6471
+  }
+ },
+ "commonest": {
+  "parts": 0.6181,
+  "whole": 0.0306,
+  "word": 0.0848,
+  "points_off": 3.113,
+  "each": {
+   "AV": 0.7867,
+   "AC": 0.7955,
+   "PR": 0.5497,
+   "UI": 0.7119,
+   "S": 0.7978,
+   "C": 0.4714,
+   "I": 0.4066,
+   "A": 0.4255
+  }
+ },
+ "little_known_organisations": {
+  "records": 747,
+  "tool": {
+   "parts": 0.791,
+   "whole": 0.2182,
+   "word": 0.5154,
+   "points_off": 1.375,
+   "each": {
+    "AV": 0.8046,
+    "AC": 0.7162,
+    "PR": 0.8206,
+    "UI": 0.8608,
+    "S": 0.8916,
+    "C": 0.6934,
+    "I": 0.7577,
+    "A": 0.7831
+   }
+  },
+  "nearest": {
+   "parts": 0.6847,
+   "whole": 0.1191,
+   "word": 0.4177,
+   "points_off": 1.641,
+   "each": {
+    "AV": 0.7336,
+    "AC": 0.7068,
+    "PR": 0.6479,
+    "UI": 0.7845,
+    "S": 0.8099,
+    "C": 0.5756,
+    "I": 0.585,
+    "A": 0.6345
+   }
+  }
+ },
+ "no_close_earlier_text": {
+  "records": 15610,
+  "tool": {
+   "parts": 0.831,
+   "whole": 0.3129,
+   "word": 0.5941,
+   "points_off": 1.173,
+   "each": {
+    "AV": 0.9035,
+    "AC": 0.7928,
+    "PR": 0.8361,
+    "UI": 0.8988,
+    "S": 0.8951,
+    "C": 0.7489,
+    "I": 0.763,
+    "A": 0.81
+   }
+  },
+  "nearest": {
+   "parts": 0.7143,
+   "whole": 0.1533,
+   "word": 0.4859,
+   "points_off": 1.548,
+   "each": {
+    "AV": 0.8374,
+    "AC": 0.7503,
+    "PR": 0.6425,
+    "UI": 0.8069,
+    "S": 0.829,
+    "C": 0.5998,
+    "I": 0.5948,
+    "A": 0.6534
+   }
+  }
+ },
+ "words_removed": {
+  "cases": 24000,
+  "shown_words": 0.2533,
+  "random_words": 0.0412
+ },
+ "two_scorers": {
+  "holes": 769,
+  "second_against_first": {
+   "parts": 0.817,
+   "whole": 0.3433,
+   "word": 0.567,
+   "points_off": 1.187,
+   "each": {
+    "AV": 0.8218,
+    "AC": 0.7802,
+    "PR": 0.7685,
+    "UI": 0.9038,
+    "S": 0.922,
+    "C": 0.7568,
+    "I": 0.7269,
+    "A": 0.8557
+   }
+  },
+  "tool_against_first": {
+   "parts": 0.841,
+   "whole": 0.3784,
+   "word": 0.6606,
+   "points_off": 0.858,
+   "each": {
+    "AV": 0.8466,
+    "AC": 0.8765,
+    "PR": 0.7958,
+    "UI": 0.8869,
+    "S": 0.8986,
+    "C": 0.7984,
+    "I": 0.7919,
+    "A": 0.8336
+   }
+  },
+  "tool_against_second": {
+   "parts": 0.8101,
+   "whole": 0.2627,
+   "word": 0.5358,
+   "points_off": 1.208,
+   "each": {
+    "AV": 0.8713,
+    "AC": 0.7685,
+    "PR": 0.7802,
+    "UI": 0.9051,
+    "S": 0.909,
+    "C": 0.7152,
+    "I": 0.684,
+    "A": 0.8479
+   }
+  },
+  "differ": {
+   "AV": 0.1782,
+   "AC": 0.2198,
+   "PR": 0.2315,
+   "UI": 0.0962,
+   "S": 0.078,
+   "C": 0.2432,
+   "I": 0.2731,
+   "A": 0.1443
+  },
+  "any_part_would_be": 0.183,
+  "mark": {
+   "marks_per_hole": 2.04,
+   "marked_and_argued": 0.3304,
+   "argued_and_marked": 0.46
+  },
+  "always_mark_two_most_argued": {
+   "marks_per_hole": 2.0,
+   "marked_and_argued": 0.2523,
+   "argued_and_marked": 0.3446
+  },
+  "ranking": 0.7245,
+  "ranking_by_part_only": 0.62,
+  "tool_named_both_values": 0.833
+ }
+}

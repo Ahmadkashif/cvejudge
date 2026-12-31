@@ -1,0 +1,62 @@
+[
+ {
+  "id": "CVE-2026-27877",
+  "tab": "Shared dashboards leak logins",
+  "text": "Public dashboards discloses all direct mode datasources. When using public dashboards and direct data-sources, all direct data-sources' passwords are exposed despite not being used in dashboards.\n\nNo passwords of proxied data-sources are exposed. We encourage all direct data-sources to be converted to proxied data-sources as far as possible to improve your deployments' security.",
+  "scores": [
+   {
+    "by": "GRAFANA",
+    "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:N"
+   },
+   {
+    "by": "redhat-SADP",
+    "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N"
+   }
+  ]
+ },
+ {
+  "id": "CVE-2026-42880",
+  "tab": "Secrets shown in a preview",
+  "text": "ArgoCD ServerSideDiff is vulnerable to Kubernetes Secret Extraction. Argo CD is a declarative, GitOps continuous delivery tool for Kubernetes. From versions 3.2.0 to before 3.2.11 and 3.3.0 to before 3.3.9, there is a missing authorization and data-masking gap in Argo CD's ServerSideDiff endpoint that allows an attacker with read-only access to extract plaintext Kubernetes Secret data from etcd via the Kubernetes API server's Server-Side Apply dry-run mechanism. This issue has been patched in versions 3.2.11 and 3.3.9.",
+  "scores": [
+   {
+    "by": "GitHub_M",
+    "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:N"
+   },
+   {
+    "by": "redhat-SADP",
+    "vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:N/A:N"
+   }
+  ]
+ },
+ {
+  "id": "CVE-2026-33412",
+  "tab": "A search that runs commands",
+  "text": "Vim affected by Command injection via newline in glob(). Vim is an open source, command line text editor. Prior to version 9.2.0202, a command injection vulnerability exists in Vim's glob() function on Unix-like systems. By including a newline character (\\n) in a pattern passed to glob(), an attacker may be able to execute arbitrary shell commands. This vulnerability depends on the user's 'shell' setting. This issue has been patched in version 9.2.0202.",
+  "scores": [
+   {
+    "by": "GitHub_M",
+    "vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:R/S:U/C:L/I:H/A:N"
+   },
+   {
+    "by": "redhat-SADP",
+    "vector": "CVSS:3.1/AV:L/AC:L/PR:L/UI:R/S:U/C:H/I:H/A:H"
+   }
+  ]
+ },
+ {
+  "id": "CVE-2026-58049",
+  "tab": "A video that breaks the player",
+  "text": "FFmpeg - Out-of-Bounds Write in RASC Decoder decode_dlta(). FFmpeg's RASC video decoder (decode_dlta in libavcodec/rasc.c) performs 32-bit reads and writes at the row cursor before the NEXT_LINE row-boundary check and validates the DLTA region in pixel rather than byte units, so a DLTA run on a PAL8 frame can access several bytes past the row allocation. A crafted media stream using the RASC FourCC, decoded by libavcodec, triggers a bitstream-controlled out-of-bounds heap write and adjacent out-of-bounds read, leading to memory corruption.",
+  "scores": [
+   {
+    "by": "VulnCheck",
+    "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:H"
+   },
+   {
+    "by": "redhat-SADP",
+    "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:L/I:L/A:H"
+   }
+  ]
+ }
+]

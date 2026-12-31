@@ -1,0 +1,23 @@
+[project]
+name = "cvejudge"
+version = "0.1.0"
+description = "Suggest a CVSS 3.1 score from a description of a security hole, and show what people may argue about"
+readme = "README.md"
+requires-python = ">=3.12"
+license = "MIT"
+dependencies = []
+
+[project.scripts]
+cvejudge = "cvejudge.cli:main"
+
+[dependency-groups]
+dev = ["pytest>=8"]
+study = ["numpy>=2", "scipy>=1.14", "scikit-learn>=1.6"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/cvejudge"]
+force-include = {"examples" = "cvejudge/examples"}
